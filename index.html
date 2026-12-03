@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benedict Kyle Maghacot | Game Programmer & Fantasy Writer</title>
+<meta name="description" content="Portfolio of Benedict Kyle Z. Maghacot, a BSEMC Game Programming student at CIIT who builds immersive fantasy worlds.">
+<meta name="author" content="Benedict Kyle Z. Maghacot">
+<meta name="theme-color" content="#1d6280">
+<meta property="og:title" content="Benedict Kyle Maghacot | Game Programmer & Fantasy Writer">
+<meta property="og:description" content="Aspiring game developer and creative writer building immersive worlds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/BenedictImage.jpg">
+<link rel="icon" type="image/png" href="assets/logo-bm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f0d9b0; --shell:#fbf0db; --foam:#cdebdc;--mint:#9fd8bc;--leaf:#4fb184;--paper:#efd9b2; --sea:#3fa6bb; --deep:#1d6280; --ink:#17343f;
+  --coral:#cf6a70; --gold:#ecb94f; --muted:#46707e;
+  --shadow:0 10px 30px rgba(29,98,128,.12); --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Nunito',sans-serif;color:var(--ink);background:var(--shell);line-height:1.7;font-size:1.05rem}
+h1,h2,h3{font-family:'Alegreya SC',serif;line-height:1.2;color:var(--deep)}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.5rem}
+section{padding:5.5rem 0;text-align:center;position:relative}
+section h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:.6rem}
+.lead{max-width:620px;margin:0 auto 2.5rem;color:var(--muted)}
+.sea-bg{background:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.6px) 0 0/46px 46px,linear-gradient(180deg,var(--foam),#b5e0e6)}
+.sand-bg{background:radial-gradient(#d4b87e 1.3px,transparent 1.6px) 0 0/34px 34px,radial-gradient(#f9ebc8 1.5px,transparent 1.8px) 17px 17px/34px 34px,var(--sand)}
+.wave{display:block;width:100%;height:60px;position:absolute;left:0;bottom:-1px}
+.wave.top{top:-1px;bottom:auto;transform:scaleY(-1)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,240,219,.92);backdrop-filter:blur(10px);box-shadow:0 2px 16px rgba(29,98,128,.08)}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding:.7rem 1.5rem}
+.logo{display:flex;align-items:center;gap:.5rem;font-family:'Alegreya SC',serif;font-weight:700;color:var(--deep);text-decoration:none;font-size:1.15rem}
+nav ul{display:flex;gap:1.3rem;list-style:none}
+nav ul a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted);transition:color .2s}
+nav ul a:hover,nav ul a.on{color:var(--deep)}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--deep)}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 0 clamp(13rem,32vw,24rem);background:linear-gradient(180deg,#fbdca0 0%,#f7d0b8 35%,#9fd8dd 70%,#5fb3c4 100%);overflow:hidden}
+#hero h1{font-size:clamp(2.6rem,7vw,4.6rem);color:#111;text-shadow:3px 3px 0 rgba(79,177,132,.6)}
+.scene{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(230px,36vw,400px)}
+.scene .ol{stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.dr{animation:dr var(--t) linear infinite}
+@keyframes dr{to{transform:translateX(var(--x))}}
+.logo img{height:30px;width:auto}
+.brandmark{width:clamp(120px,19vw,180px);margin:0 auto 1rem;filter:drop-shadow(0 6px 12px rgba(0,0,0,.12))}
+.motto{font-family:'Alegreya SC',serif;font-size:1.2rem;color:var(--deep);margin:-.8rem 0 2rem;letter-spacing:.02em}
+.splat{position:absolute;top:0;right:0;width:min(320px,42vw);opacity:.7;pointer-events:none}
+.card-img{max-width:640px;width:100%;margin:0 auto 2.5rem;border-radius:var(--r);box-shadow:var(--shadow)}
+.card.mint{background:#b4e0c8}
+footer img{height:38px;margin:0 auto .6rem;filter:invert(1);opacity:.85}
+.tag{font-size:clamp(1.1rem,2.4vw,1.4rem);max-width:640px;margin:1rem auto 2rem;color:#3d5f6c}
+.sun{position:absolute;top:12%;left:14%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff3c4,var(--gold));opacity:.85;box-shadow:0 0 80px 30px rgba(255,236,170,.6)}
+.btn{display:inline-block;padding:.85rem 1.8rem;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700;box-shadow:var(--shadow);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px);background:#174d66}
+.btn.alt{background:var(--shell);color:var(--deep);margin-left:.5rem}
+.waves{position:absolute;left:0;bottom:0;width:200%;height:110px;animation:drift 18s linear infinite}
+.waves.b{height:90px;opacity:.7;animation-duration:26s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-50%)}}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* cards */
+.card{background:var(--shell);border-radius:var(--r);box-shadow:var(--shadow);padding:1.8rem;text-align:left;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(29,98,128,.18)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem}
+
+/* about */
+.about{display:flex;gap:2.5rem;align-items:center;text-align:left;flex-wrap:wrap;justify-content:center}
+.photo{width:260px;height:320px;border-radius:130px 130px 28px 28px;object-fit:cover;border:8px solid #fff;box-shadow:var(--shadow);background:var(--foam)}
+.about-text{flex:1 1 340px}
+.about-text p{margin-bottom:1rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.facts div{background:var(--foam);border-radius:16px;padding:1rem 1.2rem}
+.facts b{display:block;font-family:'Fraunces',serif;color:var(--deep)}
+.facts span{font-size:.95rem;color:var(--muted)}
+
+/* skills */
+.bar{margin-bottom:1.1rem}
+.bar-top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.3rem}
+.track{height:14px;background:var(--foam);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sea),var(--deep));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.5rem}
+.tags span{background:var(--shell);padding:.45rem 1.1rem;border-radius:999px;box-shadow:0 4px 12px rgba(29,98,128,.1);font-weight:600;font-size:.95rem}
+
+/* projects */
+.thumb{height:150px;border-radius:16px;margin-bottom:1.1rem;display:grid;place-items:center;font-size:3.2rem}
+.thumb.v{background:linear-gradient(135deg,#3b2f5c,#8a5a8c 60%,#f2a48b)}
+.thumb.m{background:linear-gradient(135deg,#f7d9a8,#e9a77a)}
+.card h3{font-size:1.3rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:1rem}
+.chips{margin:.8rem 0;display:flex;gap:.4rem;flex-wrap:wrap}
+.chips i{font-style:normal;font-size:.82rem;background:var(--foam);color:var(--deep);padding:.15rem .7rem;border-radius:99px;font-weight:700}
+.link{display:inline-block;margin-top:.5rem;color:var(--deep);font-weight:700;text-decoration:none;border-bottom:2px solid var(--coral)}
+
+/* certs */
+.cert{text-align:center}
+.cert .ic{font-size:2.4rem}
+
+/* growth */
+.book{display:flex;gap:2rem;align-items:center;text-align:left;flex-wrap:wrap;justify-content:center;max-width:860px;margin:0 auto}
+.cover{flex:0 0 200px;height:270px;border-radius:8px 16px 16px 8px;background:linear-gradient(135deg,#6b2335,#8d3347);color:#f6d9c4;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.2rem;font-family:'Fraunces',serif;box-shadow:-8px 8px 24px rgba(107,35,53,.3),inset 0 0 0 6px rgba(240,170,130,.35)}
+.cover small{margin-top:.8rem;font-family:'Nunito',sans-serif;opacity:.85}
+.book .txt{flex:1 1 320px}
+.book .txt p{margin:.7rem 0}
+
+/* contact */
+.contact-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;text-align:left;align-items:start}
+.contact-box a.row{display:block;text-decoration:none;margin-bottom:.8rem;font-weight:600}
+.socials{display:flex;gap:.8rem;margin-top:1.2rem}
+.socials a{width:46px;height:46px;border-radius:50%;background:var(--foam);display:grid;place-items:center;transition:transform .2s,background .2s}
+.socials a:hover{transform:translateY(-4px);background:var(--gold)}
+.socials svg{width:22px;height:22px;fill:var(--deep)}
+form label{display:block;font-weight:700;font-size:.95rem;margin-bottom:.9rem}
+input,textarea{width:100%;margin-top:.3rem;padding:.75rem 1rem;border:2px solid var(--foam);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--sea);outline:0}
+footer{background:var(--deep);color:#d6edf0;text-align:center;padding:2rem 1rem;font-size:.95rem}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:760px){
+  .burger{display:block}
+  nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--shell);padding:1rem 1.5rem;gap:.8rem;display:none;box-shadow:var(--shadow)}
+  nav ul.open{display:flex}
+  .sun{width:80px;height:80px;left:8%}
+  .btn.alt{margin:.6rem 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#hero"><img src="assets/logo-bm.png" alt="">Benedict Maghacot</a>
+    <button class="burger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certificates</a></li>
+      <li><a href="#growth">Growth</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section id="hero">
+  <img class="splat" src="assets/splatter.png" alt="" aria-hidden="true">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="bob brandmark" src="assets/logo-bm.png" alt="BM monogram: two dragons forming the letters B and M beneath an open book and a star">
+    <h1>Benedict Kyle Maghacot</h1>
+    <p class="tag">I'm an aspiring game developer and creative writer, looking to create immersive worlds.</p>
+    <p class="motto">A story lost at sea, now delivered to you.</p>
+    <a class="btn" href="#projects">See my projects</a>
+    <a class="btn alt" href="#contact">Say hello</a>
+  </div>
+  <svg class="scene" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><path id="lens" class="ol" fill="none" stroke-width="3" d="M0 0q14-5 28 0"/><path id="l0" d="M-480 78 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0V420H-480Z"/><path id="o0" class="ol" fill="none" d="M-480 78 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0 q60 -8 120 0 t120 0"/><path id="l1" d="M-480 132 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0V420H-480Z"/><path id="o1" class="ol" fill="none" d="M-480 132 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0 q75 -10 150 0 t150 0"/><path id="l2" d="M-480 190 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0V420H-480Z"/><path id="o2" class="ol" fill="none" d="M-480 190 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0 q90 -12 180 0 t180 0"/><path id="l3" d="M-480 240 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0V420H-480Z"/><path id="o3" class="ol" fill="none" d="M-480 240 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0 q60 -7 120 0 t120 0"/></defs><g class="dr" style="--x:-480px;--t:14s"><use href="#l0" fill="#4aaec2"/><use href="#l0" y="32" fill="#3fa2ba"/><use href="#o0"/><use href="#lens" x="-816" y="93" stroke="#e3f7f8"/><use href="#lens" x="-624" y="124" stroke="#7fd0e0"/><use href="#lens" x="-336" y="93" stroke="#e3f7f8"/><use href="#lens" x="-144" y="124" stroke="#7fd0e0"/><use href="#lens" x="144" y="93" stroke="#e3f7f8"/><use href="#lens" x="336" y="124" stroke="#7fd0e0"/><use href="#lens" x="624" y="93" stroke="#e3f7f8"/><use href="#lens" x="816" y="124" stroke="#7fd0e0"/><use href="#lens" x="1104" y="93" stroke="#e3f7f8"/><use href="#lens" x="1296" y="124" stroke="#7fd0e0"/><use href="#lens" x="1584" y="93" stroke="#e3f7f8"/><use href="#lens" x="1776" y="124" stroke="#7fd0e0"/><use href="#lens" x="2064" y="93" stroke="#e3f7f8"/><use href="#lens" x="2256" y="124" stroke="#7fd0e0"/></g><g class="dr" style="--x:600px;--t:18s"><use href="#l1" fill="#3b9fb8"/><use href="#l1" y="36" fill="#3191ab"/><use href="#o1"/><use href="#lens" x="-900" y="147" stroke="#e3f7f8"/><use href="#lens" x="-660" y="182" stroke="#7fd0e0"/><use href="#lens" x="-300" y="147" stroke="#e3f7f8"/><use href="#lens" x="-60" y="182" stroke="#7fd0e0"/><use href="#lens" x="300" y="147" stroke="#e3f7f8"/><use href="#lens" x="540" y="182" stroke="#7fd0e0"/><use href="#lens" x="900" y="147" stroke="#e3f7f8"/><use href="#lens" x="1140" y="182" stroke="#7fd0e0"/><use href="#lens" x="1500" y="147" stroke="#e3f7f8"/><use href="#lens" x="1740" y="182" stroke="#7fd0e0"/><use href="#lens" x="2100" y="147" stroke="#e3f7f8"/><use href="#lens" x="2340" y="182" stroke="#7fd0e0"/></g><g class="dr" style="--x:-720px;--t:12s"><use href="#l2" fill="#2f93ae"/><use href="#l2" y="40" fill="#26829a"/><use href="#o2"/><use href="#lens" x="-984" y="205" stroke="#e3f7f8"/><use href="#lens" x="-696" y="244" stroke="#7fd0e0"/><use href="#lens" x="-264" y="205" stroke="#e3f7f8"/><use href="#lens" x="24" y="244" stroke="#7fd0e0"/><use href="#lens" x="456" y="205" stroke="#e3f7f8"/><use href="#lens" x="744" y="244" stroke="#7fd0e0"/><use href="#lens" x="1176" y="205" stroke="#e3f7f8"/><use href="#lens" x="1464" y="244" stroke="#7fd0e0"/><use href="#lens" x="1896" y="205" stroke="#e3f7f8"/><use href="#lens" x="2184" y="244" stroke="#7fd0e0"/></g><g class="dr" style="--x:480px;--t:9s"><use href="#l3" y="-9" fill="#fff"/><use href="#o3" y="-9"/><use href="#l3" fill="#62c6d3"/><use href="#l3" y="22" fill="#4fb4c6"/><use href="#o3"/></g><path d="M-10 262Q150 244 330 258T700 256T1050 260T1450 250V400H-10Z" fill="#d9bb82" class="ol"/><path d="M-10 282Q200 262 420 280T900 274T1300 280T1450 270V400H-10Z" fill="#f0d9b0" class="ol"/><path d="M-10 336Q240 316 480 338T1000 332T1450 340V400H-10Z" fill="#e2c58c"/><path d="M30 294Q220 280 400 292M760 288Q980 276 1180 290" class="ol" fill="none" stroke="#fbeccb" stroke-width="3" stroke-linecap="round"/><circle cx="483" cy="338" r="2.6" fill="#c9a768"/><circle cx="811" cy="361" r="1.5" fill="#c9a768"/><circle cx="136" cy="302" r="2.6" fill="#c9a768"/><circle cx="592" cy="307" r="2.6" fill="#c9a768"/><circle cx="1099" cy="346" r="1.5" fill="#c9a768"/><circle cx="217" cy="333" r="1.5" fill="#c9a768"/><circle cx="1312" cy="333" r="1.5" fill="#c9a768"/><circle cx="337" cy="339" r="2.6" fill="#c9a768"/><circle cx="762" cy="311" r="2" fill="#fbeccb"/><circle cx="1375" cy="349" r="1.5" fill="#fbeccb"/><circle cx="364" cy="331" r="2" fill="#c9a768"/><circle cx="182" cy="370" r="1.5" fill="#c9a768"/><circle cx="597" cy="373" r="2" fill="#fbeccb"/><circle cx="1041" cy="324" r="2" fill="#c9a768"/><circle cx="1226" cy="336" r="2" fill="#c9a768"/><circle cx="330" cy="329" r="2" fill="#c9a768"/><circle cx="88" cy="310" r="2" fill="#c9a768"/><circle cx="1282" cy="335" r="2.6" fill="#fbeccb"/><circle cx="1327" cy="360" r="2" fill="#fbeccb"/><circle cx="297" cy="386" r="1.5" fill="#c9a768"/><circle cx="845" cy="325" r="2.6" fill="#fbeccb"/><circle cx="903" cy="335" r="2" fill="#c9a768"/><circle cx="892" cy="375" r="2.6" fill="#c9a768"/><circle cx="1143" cy="325" r="1.5" fill="#c9a768"/><circle cx="126" cy="390" r="2" fill="#c9a768"/><circle cx="1192" cy="378" r="1.5" fill="#c9a768"/><circle cx="678" cy="322" r="2" fill="#c9a768"/><circle cx="52" cy="305" r="2.6" fill="#c9a768"/><circle cx="169" cy="336" r="2.6" fill="#fbeccb"/><circle cx="669" cy="302" r="2" fill="#c9a768"/><circle cx="658" cy="319" r="2" fill="#fbeccb"/><circle cx="1270" cy="387" r="2" fill="#c9a768"/><circle cx="1265" cy="324" r="2" fill="#c9a768"/><circle cx="279" cy="332" r="2.6" fill="#c9a768"/><polygon points="1120.0,325.0 1124.7,338.5 1139.0,338.8 1127.6,347.5 1131.8,361.2 1120.0,353.0 1108.2,361.2 1112.4,347.5 1101.0,338.8 1115.3,338.5" fill="#e9806b" class="ol" stroke-linejoin="round"/><circle cx="1120" cy="345" r="2.5" fill="#fbd0c4"/><path d="M258 352a24 24 0 0 1 48 0Z" fill="#fde7d9" class="ol"/><path d="M282 352V332M270 352L266 336M294 352L298 336" class="ol" fill="none" stroke-width="2"/><ellipse cx="560" cy="362" rx="13" ry="8" fill="#bfae94" class="ol"/><ellipse cx="588" cy="368" rx="8" ry="5" fill="#a8977e" class="ol"/><ellipse cx="880" cy="358" rx="11" ry="7" fill="#bfae94" class="ol"/></svg>
+</section>
+
+<section id="about" class="sand-bg">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p class="lead">A student with a notebook full of maps, monsters, and half-finished kingdoms.</p>
+    <div class="about rv">
+      <img class="photo" src="assets/BenedictImage.jpg" alt="Portrait of Benedict Kyle Maghacot smiling, wearing glasses and a beige jacket">
+      <div class="about-text">
+        <p>I am Benedict Kyle Z. Maghacot, a BSEMC Game Programming student in CIIT. I focus on writing and making fantasy worlds into a reality.</p>
+        <p>I want to learn how to turn my game ideas into reality, serving as both the programmer and the writer.</p>
+        <div class="facts">
+          <div><b>Program</b><span>BSEMC Game Programming, CIIT</span></div>
+          <div><b>Strengths</b><span>Creative writer, vast imagination, willingness to learn</span></div>
+          <div><b>Creative skills</b><span>World building and visualization</span></div>
+          <div><b>Recently learned</b><span>Java, C++, and MySQL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#cdebdc" d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V60 H0Z"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" fill="none" stroke="#17343f" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" transform="translate(0 8)" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 16" vector-effect="non-scaling-stroke"/></svg>
+</section>
+
+<section id="skills" class="sea-bg">
+  <div class="wrap">
+    <h2>Skills & tools</h2>
+    <p class="lead">The tools I'm sailing with right now, and the ones I'm still charting.</p>
+    <div class="card rv" style="max-width:640px;margin:0 auto">
+      <div class="bar"><div class="bar-top"><span>Java</span><span>70%</span></div><div class="track"><div class="fill" data-level="70"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>C++</span><span>60%</span></div><div class="track"><div class="fill" data-level="60"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>SQL (MySQL)</span><span>70%</span></div><div class="track"><div class="fill" data-level="70"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>HTML</span><span>65%</span></div><div class="track"><div class="fill" data-level="65"></div></div></div>
+    </div>
+    <div class="tags rv"><span>World building</span><span>Visualization</span><span>Creative writing</span><span>Game logic</span><span>Database design</span><span>Quick learner</span></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbf0db" d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V60 H0Z"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" fill="none" stroke="#17343f" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" transform="translate(0 8)" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 16" vector-effect="non-scaling-stroke"/></svg>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Things I've built in class that taught me how ideas become working software.</p>
+    <div class="grid">
+      <article class="card rv">
+        <div class="thumb v" aria-hidden="true">🦇</div>
+        <h3>Nocturne: Chronicles of the Eternal</h3>
+        <p>A 12-level text adventure where you play a vampire trying to survive, with stats, items, random combat, and a lore menu. Built with Janzmarc Chan as our Java final project.</p>
+        <div class="chips"><i>Java</i><i>Game logic</i><i>Teamwork</i></div>
+        <a class="link" href="projects/VampireAdventureGame.java" target="_blank" rel="noopener">View the code</a>
+      </article>
+      <article class="card rv">
+        <div class="thumb m" aria-hidden="true">☕</div>
+        <h3>Mug Life Database</h3>
+        <p>A MySQL schema for a coffee shop chain: 8 branches, employees, customers, products, orders, and order details, filled with a balanced sample dataset.</p>
+        <div class="chips"><i>MySQL</i><i>Relational design</i></div>
+        <a class="link" href="projects/mug_life_database.sql" target="_blank" rel="noopener">View the SQL</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="sand-bg">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <p class="lead">Learning beyond the classroom, one badge at a time.</p>
+    <div class="grid" style="max-width:720px;margin:0 auto">
+      <article class="card cert rv">
+        <div class="ic" aria-hidden="true">🏅</div>
+        <h3>Introduction to Generative AI Studio</h3>
+        <p>Simplilearn SkillUp<br>Issued December 1, 2026<br>Certificate code: 11105631</p>
+        <a class="link" href="assets/Simplilearn_Certificate.pdf" target="_blank" rel="noopener">View certificate</a>
+      </article>
+      <article class="card cert rv">
+        <div class="ic" aria-hidden="true">🎤</div>
+        <h3>Certificate of Appreciation</h3>
+        <p>Speaker at "Glued to the Screen: Coping Mechanisms in Modern Times," CIIT, November 25, 2026</p>
+        <a class="link" href="assets/CIIT_Speaker_Certificate.pdf" target="_blank" rel="noopener">View certificate</a>
+      </article>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#cdebdc" d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V60 H0Z"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" fill="none" stroke="#17343f" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" transform="translate(0 8)" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 16" vector-effect="non-scaling-stroke"/></svg>
+</section>
+
+<section id="growth" class="sea-bg">
+  <div class="wrap">
+    <h2>Self-development work</h2>
+    <p class="lead">The project that showed me what I want to make.</p>
+    <div class="book card rv">
+      <div class="cover"><b style="font-size:1.15rem">Records of Weizglass</b><span>the Realm in the Center of the Universe</span><small>Written by Aldia, the Thousand Tales</small></div>
+      <div class="txt">
+        <h3>Records of Weizglass</h3>
+        <p><b>What I learned:</b> I built a world on the body of a dead god, split into four regions, and told it through an in-world narrator. I practiced maps, lore, characters, and layout, and learned that a world feels real when every detail connects to the others.</p>
+        <p><b>How it shapes my path:</b> These works have allowed me to find my identity when it comes to what I want to make. I love fantasy, and I want to introduce others to a world they have never seen before. Programming is how I plan to let players walk inside it.</p>
+        <a class="link" href="assets/Records_of_Weizglass.pdf" target="_blank" rel="noopener">Read the records</a>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbf0db" d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V60 H0Z"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" fill="none" stroke="#17343f" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 30 Q90 0 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30" transform="translate(0 8)" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 16" vector-effect="non-scaling-stroke"/></svg>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Let's build something</h2>
+    <p class="lead">Have a game idea, a story, or an opportunity? Send me a message in a bottle.</p>
+    <img class="card-img rv" src="assets/calling-card.jpg" alt="Benedict Maghacot's calling card with the tagline A story lost at sea, now delivered to you, plus phone, location, and email">
+    <div class="contact-box">
+      <div class="card mint rv">
+        <a class="row" href="mailto:benedictkylemaghacot@gmail.com">benedictkylemaghacot@gmail.com</a>
+        <a class="row" href="tel:+639991800250">+63 999 180 0250</a>
+        <p class="row" style="font-weight:600">Quezon City, Philippines</p>
+        <div class="socials">
+          <!-- Replace each # with your real profile link -->
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8z"/></svg></a>
+        </div>
+      </div>
+      <form class="card rv" id="form">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Message<textarea name="msg" rows="4" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><img src="assets/logo-bm.png" alt="BM monogram"><br>© <span id="yr"></span> Benedict Kyle Z. Maghacot. Made with sea breeze and too much imagination.</footer>
+
+<script>
+// mobile menu
+const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A')menu.classList.remove('open')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// reveal + skill bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.level+'%');
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// active nav link
+const links=[...menu.querySelectorAll('a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>so.observe(s));
+
+// contact form opens the visitor's email app (no server needed)
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=encodeURIComponent(f.get('msg')+'\n\nFrom: '+f.get('name')+' ('+f.get('email')+')');
+  location.href='mailto:benedictkylemaghacot@gmail.com?subject='+encodeURIComponent('Portfolio message from '+f.get('name'))+'&body='+body;
+});
+</script>
+</body>
+</html>
